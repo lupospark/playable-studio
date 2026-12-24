@@ -9,7 +9,7 @@
 </head>
 <body>
 <header>
-  <strong>Playable Studio</strong>
+  <h1>Playable Studio</h1>
   <nav aria-label="Tools">
     <button data-tab="video">Gameplay to playable</button>
     <button data-tab="edit">Edit a playable</button>
@@ -20,7 +20,7 @@
   <div id="controls">
     <section data-for="video">
       <h2>Gameplay</h2>
-      <label class="drop">Choose a gameplay video<input type="file" id="videoFile" accept="video/*"></label>
+      <label class="drop"><span>Choose a gameplay video</span><small>or drop it here. MP4 works best.</small><input type="file" id="videoFile" accept="video/*"></label>
       <div id="videoTools" hidden>
         <div id="player"><video id="video" playsinline controls muted></video><div id="marker" hidden></div></div>
         <div class="row taps">
@@ -46,8 +46,8 @@
     </section>
 
     <section data-for="edit">
-      <h2>Playable</h2>
-      <label class="drop">Choose an HTML or ZIP playable<input type="file" id="playableFile" accept=".html,.htm,.zip"></label>
+      <h2>Your playable</h2>
+      <label class="drop"><span>Choose an HTML or ZIP playable</span><small>or drop it here</small><input type="file" id="playableFile" accept=".html,.htm,.zip"></label>
       <div id="editTools" hidden>
         <p id="found" class="note"></p>
         <label>New end card
@@ -86,44 +86,52 @@
               <option value="scratch">Scratch to reveal</option>
               <option value="gallery">Swipe gallery</option>
             </select></label>
+          <div class="cols">
+            <label>Button text<input name="cta" maxlength="24"></label>
+            <label>Button color<input name="accent" type="color"></label>
+            <label>Background<input name="bg" type="color"></label>
+          </div>
+          <details><summary>Name, text and pictures</summary>
           <label>App name<input name="name"></label>
           <label>Tagline<input name="tagline" maxlength="90"></label>
           <div class="cols">
-            <label>Button text<input name="cta" maxlength="24"></label>
             <label>Hint text<input name="hint" maxlength="30" placeholder="Automatic"></label>
             <label>Rating (0 hides it)<input name="rating" type="number" min="0" max="5" step="0.1"></label>
-          </div>
-          <div class="cols">
-            <label>Background<input name="bg" type="color"></label>
-            <label>Button color<input name="accent" type="color"></label>
           </div>
           <div class="cols">
             <label class="drop small">Icon<input type="file" id="iconFile" accept="image/*"></label>
             <label class="drop small">Add screenshots<input type="file" id="shotFiles" accept="image/*" multiple></label>
           </div>
           <div id="shots"></div>
+          </details>
         </div>
       </div>
     </section>
   </div>
 
   <aside>
-    <div id="phone"><iframe id="preview" title="Playable preview" sandbox="allow-scripts"></iframe><p id="empty"></p></div>
-    <fieldset id="networks"><legend>Ad networks</legend></fieldset>
-    <div class="row">
-      <button id="replay">Replay</button>
-      <button id="rotate">Rotate</button>
-      <button id="export" class="primary">Export</button>
+    <div id="stage">
+      <div id="phone"><iframe id="preview" title="Playable preview" sandbox="allow-scripts"></iframe><p id="empty"></p></div>
+      <div class="row">
+        <button id="replay">Replay</button>
+        <button id="rotate">Rotate</button>
+      </div>
     </div>
-    <div class="row"><button id="check">Check and fix</button><button id="vary" aria-expanded="false" aria-controls="variations">Variations</button><button id="stop" hidden>Stop</button></div>
-    <p id="status" role="status"></p>
-    <section id="variations" hidden>
-      <h2>Variations</h2>
-      <p class="note">Each version changes one thing, so you can see what makes the difference.</p>
-      <ul id="versions"></ul>
-      <button id="exportAll" class="primary">Export variations</button>
+    <section id="output">
+      <h2>Export</h2>
+      <fieldset id="networks"><legend>Ad networks</legend></fieldset>
+      <button id="export" class="primary">Export</button>
+      <progress id="progress" max="100" aria-label="Progress" hidden></progress>
+      <p id="status" role="status"></p>
+      <div class="row"><button id="check">Check and fix</button><button id="vary" aria-expanded="false" aria-controls="variations">Variations</button><button id="stop" hidden>Stop</button></div>
+      <div id="variations" hidden>
+        <h3>Variations</h3>
+        <p class="note">Each version changes one thing, so you can see what makes the difference.</p>
+        <ul id="versions"></ul>
+        <button id="exportAll" class="primary">Export variations</button>
+      </div>
+      <ul id="report"></ul>
     </section>
-    <ul id="report"></ul>
   </aside>
 </main>
 <script type="module" src="app.js"></script>

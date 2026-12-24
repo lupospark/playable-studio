@@ -15,7 +15,11 @@ let tab = 'video', busy = false;
 let net = 'applovin'; // the network shown in the preview: the one ticked last
 const ticked = () => [...document.querySelectorAll('#networks input:checked')].map((i) => i.value);
 
-function status(text, bad = false) { $('status').textContent = text; $('status').classList.toggle('bad', bad); }
+function status(text, bad = false) {
+  $('status').textContent = text; $('status').classList.toggle('bad', bad);
+  const percent = text.match(/(\d+)%/)?.[1];
+  $('progress').hidden = !percent; $('progress').value = percent || 0;
+}
 const guard = (fn) => async (...args) => { try { await fn(...args); } catch (e) { status(e.message, true); } };
 const mb = (n) => `${(n / 1e6).toFixed(2)} MB`;
 const readable = (hex) => {
@@ -160,6 +164,9 @@ function show(name) {
   render();
 }
 document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => show(b.dataset.tab); });
+for (const id of ['videoFile', 'playableFile']) $(id).addEventListener('change', (e) => { if (e.target.files[0]) e.target.parentElement.querySelector('span').textContent = e.target.files[0].name; });
+addEventListener('dragover', () => document.body.classList.add('dragging'));
+for (const type of ['dragleave', 'drop']) addEventListener(type, () => document.body.classList.remove('dragging'));
 $('replay').onclick = render;
 $('rotate').onclick = () => { $('phone').classList.toggle('wide'); render(); };
 

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playable Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>Playable Studio</strong>
+  <nav aria-label="Tools">
+    <button data-tab="video">Gameplay to playable</button>
+    <button data-tab="edit">Edit a playable</button>
+    <button data-tab="iec">Interactive end card</button>
+  </nav>
+</header>
+<main>
+  <div id="controls">
+    <section data-for="video">
+      <h2>Gameplay</h2>
+      <label class="drop">Choose a gameplay video<input type="file" id="videoFile" accept="video/*"></label>
+      <div id="videoTools" hidden>
+        <div id="player"><video id="video" playsinline controls muted></video><div id="marker" hidden></div></div>
+        <div class="row taps">
+          <label>How many taps?<input id="tapCount" type="number" min="1" max="10" value="3"></label>
+          <button id="setTaps" class="primary">Set taps</button>
+        </div>
+        <div class="row">
+          <button id="addStep">Add interaction here</button>
+          <button id="setStart">Start here</button>
+          <button id="setEnd">End here</button>
+        </div>
+        <p id="clip" class="note"></p>
+        <p class="note">Select an interaction, then click the video to place its tap spot.</p>
+        <ol id="steps"></ol>
+        <div class="ai" hidden>
+          <h3>Or let AI build a real mini-game</h3>
+          <p class="note">Claude studies the clip and writes a short playable level of the same game. It takes a few minutes.</p>
+          <label>Wishes (optional)<textarea id="wishes" rows="2" maxlength="1000" placeholder="For example: match pairs of tiles, easy level, 12 tiles"></textarea></label>
+          <button id="generate" class="primary">Generate mini-game</button>
+          <p class="note aiState"></p>
+        </div>
+      </div>
+    </section>
+
+    <section data-for="edit">
+      <h2>Playable</h2>
+      <label class="drop">Choose an HTML or ZIP playable<input type="file" id="playableFile" accept=".html,.htm,.zip"></label>
+      <div id="editTools" hidden>
+        <p id="found" class="note"></p>
+        <label>New end card
+          <select id="trigger">
+            <option value="auto">Show when the game reports its end</option>
+            <option value="time">Show after a set time</option>
+            <option value="none">Keep the original end card</option>
+          </select></label>
+        <label id="secondsRow">Seconds until the end card<input type="number" id="seconds" min="1" max="120" value="20"></label>
+        <p id="mintNote" class="note">Mintegral needs a download button that stays visible during the whole playable. Check that this one has it.</p>
+        <p id="autoNote" class="note">Play the preview to the end. If the new end card does not appear, this playable does not report its end, so use a set time.</p>
+        <details id="imagesBox"><summary>Replace images inside the playable</summary>
+          <p class="note">Click an image to replace it. The new one is fitted to the original size.</p>
+          <div id="images"></div></details>
+        <div class="ai" hidden>
+          <h3>Ask AI to change this playable</h3>
+          <label>What should change?<textarea id="request" rows="2" maxlength="2000" placeholder="For example: make the level easier and the pieces bigger"></textarea></label>
+          <div class="row"><button id="change">Change with AI</button><button id="undo" hidden>Undo last change</button></div>
+          <p class="note aiState"></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="cardTitle">End card</h2>
+      <form id="loadForm">
+        <label for="appUrl">App Store or Google Play link</label>
+        <div class="row"><input id="appUrl" type="url" required placeholder="https://play.google.com/store/apps/details?id=…"><button>Load app</button></div>
+      </form>
+      <div id="cardForm">
+        <label>Store link opened by the button<input name="url" type="url" placeholder="https://"></label>
+        <div id="cardFields">
+          <label>Interaction
+            <select name="style">
+              <option value="tap">Tap to open</option>
+              <option value="scratch">Scratch to reveal</option>
+              <option value="gallery">Swipe gallery</option>
+            </select></label>
+          <label>App name<input name="name"></label>
+          <label>Tagline<input name="tagline" maxlength="90"></label>
+          <div class="cols">
+            <label>Button text<input name="cta" maxlength="24"></label>
+            <label>Hint text<input name="hint" maxlength="30" placeholder="Automatic"></label>
+            <label>Rating (0 hides it)<input name="rating" type="number" min="0" max="5" step="0.1"></label>
+          </div>
+          <div class="cols">
+            <label>Background<input name="bg" type="color"></label>
+            <label>Button color<input name="accent" type="color"></label>
+          </div>
+          <div class="cols">
+            <label class="drop small">Icon<input type="file" id="iconFile" accept="image/*"></label>
+            <label class="drop small">Add screenshots<input type="file" id="shotFiles" accept="image/*" multiple></label>
+          </div>
+          <div id="shots"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside>
+    <div id="phone"><iframe id="preview" title="Playable preview" sandbox="allow-scripts"></iframe><p id="empty"></p></div>
+    <fieldset id="networks"><legend>Ad networks</legend></fieldset>
+    <div class="row">
+      <button id="replay">Replay</button>
+      <button id="rotate">Rotate</button>
+      <button id="export" class="primary">Export</button>
+    </div>
+    <div class="row"><button id="check">Check and fix</button><button id="vary" aria-expanded="false" aria-controls="variations">Variations</button><button id="stop" hidden>Stop</button></div>
+    <p id="status" role="status"></p>
+    <section id="variations" hidden>
+      <h2>Variations</h2>
+      <p class="note">Each version changes one thing, so you can see what makes the difference.</p>
+      <ul id="versions"></ul>
+      <button id="exportAll" class="primary">Export variations</button>
+    </section>
+    <ul id="report"></ul>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
